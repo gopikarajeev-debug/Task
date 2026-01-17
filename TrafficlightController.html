@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Light Controller</title>
+    <script>
+        function trafficLightController(currentSignal, isEmergencyVehicleApproaching) {
+    let output;
+    if (isEmergencyVehicleApproaching === true) {
+        output = "IMMEDIATE GREEN";
+    } else {
+       
+        switch (currentSignal) {
+            case "RED":
+                output = "STOP";
+                break;
+
+            case "YELLOW":
+                output = "PREPARE TO STOP";
+                break;
+
+            case "GREEN":
+                output = "GO";
+                break;
+
+            default:
+                output = "INVALID SIGNAL";
+        }
+    }
+
+    return output;
+}
+console.log(trafficLightController("RED", true));
+console.log(trafficLightController("RED", false));
+console.log(trafficLightController("YELLOW", false));
+console.log(trafficLightController("GREEN", false));
+console.log(trafficLightController("BLUE", false));
+
+
+    </script>
+</head>     
+<body>
+    <h2>Traffic Light Controller System</h2>
+    <p>A logic controller for city intersection traffic signals</p> 
+    </body> 
+    </html> 
